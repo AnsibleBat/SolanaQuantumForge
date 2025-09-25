@@ -1,0 +1,36 @@
+[package]
+name = "qf-cli"
+version = "0.1.0"
+edition = "2021"
+authors = ["Solana QuantumForge Team"]
+description = "CLI tool for quantum-safe Dilithium operations on Solana"
+license = "Apache-2.0"
+repository = "https://github.com/solana-quantumforge/qf-dilithium"
+keywords = ["solana", "quantum-safe", "dilithium", "cli", "cryptography"]
+categories = ["command-line-utilities", "cryptography"]
+readme = "README.md"
+
+[[bin]]
+name = "qf-cli"
+path = "src/main.rs"
+
+[dependencies]
+qf-dilithium = { path = "../qf-dilithium" }
+qf-dilithium-client = { path = "../qf-dilithium-client" }
+
+clap = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+hex = { workspace = true }
+base64 = { workspace = true }
+
+solana-client = { workspace = true }
+solana-sdk = { workspace = true }
+env_logger = "0.10.1"
+sha2 = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.8.1"
+assert_cmd = "2.0.12"

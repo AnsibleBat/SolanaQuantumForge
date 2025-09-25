@@ -1,0 +1,29 @@
+[package]
+name = "qf-ntt"
+version = "0.1.0"
+edition = "2021"
+authors = ["Solana QuantumForge Team"]
+description = "Optimized Number Theoretic Transform for Dilithium lattice operations"
+license = "Apache-2.0"
+repository = "https://github.com/solana-quantumforge/qf-dilithium"
+keywords = ["ntt", "dilithium", "lattice", "cryptography", "post-quantum"]
+categories = ["cryptography", "algorithms", "no-std"]
+readme = "README.md"
+
+[lib]
+crate-type = ["lib"]
+
+[features]
+default = []
+std = []
+simd = []
+
+[dependencies]
+
+[dev-dependencies]
+criterion = { workspace = true }
+proptest = { workspace = true }
+
+[[bench]]
+name = "ntt_bench"
+harness = false

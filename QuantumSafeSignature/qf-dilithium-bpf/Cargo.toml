@@ -1,0 +1,58 @@
+[package]
+name = "qf-dilithium-bpf"
+version = "0.1.0"
+edition = "2021"
+authors = ["Solana QuantumForge Team"]
+description = "Quantum-safe Dilithium signature verification for Solana on-chain programs (no_std)"
+license = "Apache-2.0"
+repository = "https://github.com/solana-quantumforge/qf-dilithium"
+keywords = ["solana", "quantum-safe", "dilithium", "cryptography", "post-quantum", "bpf"]
+categories = ["cryptography", "blockchain", "no-std"]
+readme = "README.md"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+default = ["dilithium2", "dilithium3"]
+dilithium2 = []
+dilithium3 = []
+dilithium5 = []
+anchor = ["anchor-lang"]
+
+[dependencies]
+# Internal dependencies
+qf-ntt = { path = "../qf-ntt", default-features = false }
+
+# Solana dependencies
+solana-program = { workspace = true }
+
+# Anchor (optional)
+anchor-lang = { workspace = true, optional = true }
+
+# Serialization (no_std compatible)
+borsh = { workspace = true, default-features = false }
+
+# Error handling (no_std compatible)
+thiserror = { workspace = true, default-features = false }
+
+# Utilities (no_std compatible)
+hex = { workspace = true, default-features = false, features = ["alloc"] }
+
+# Cryptographic dependencies (no_std compatible)
+pqcrypto-dilithium = { workspace = true, default-features = false }
+sha2 = { workspace = true, default-features = false }
+
+[dev-dependencies]
+solana-program-test = { workspace = true }
+solana-sdk = { workspace = true }
+tokio = { workspace = true }
+serde_json = { workspace = true }
+
+[target.'cfg(target_os = "solana")'.dependencies]
+solana-program = { workspace = true }
+
+[[example]]
+name = "multisig"
+path = "examples/multisig.rs"
+required-features = ["anchor"]

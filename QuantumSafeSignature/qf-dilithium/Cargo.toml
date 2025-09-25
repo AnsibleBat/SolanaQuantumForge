@@ -1,0 +1,44 @@
+[package]
+name = "qf-dilithium"
+version = "0.1.0"
+edition = "2021"
+authors = ["Solana QuantumForge Team"]
+description = "Quantum-safe Dilithium signature implementation for Solana (off-chain)"
+license = "Apache-2.0"
+repository = "https://github.com/solana-quantumforge/qf-dilithium"
+keywords = ["solana", "quantum-safe", "dilithium", "cryptography", "post-quantum"]
+categories = ["cryptography", "blockchain"]
+readme = "README.md"
+
+[features]
+default = ["dilithium2", "dilithium3"]
+dilithium2 = []
+dilithium3 = []
+dilithium5 = []
+std = []
+
+[dependencies]
+# Internal dependencies
+qf-ntt = { path = "../qf-ntt" }
+
+# Workspace dependencies
+pqcrypto-dilithium = { workspace = true }
+rand = { workspace = true }
+sha2 = { workspace = true }
+hkdf = { workspace = true }
+zeroize = { workspace = true }
+borsh = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+hex = { workspace = true }
+base64 = { workspace = true }
+rand_chacha = "0.3.1"
+
+[dev-dependencies]
+proptest = { workspace = true }
+criterion = { workspace = true }
+serde_json = { workspace = true }
+
+[[bench]]
+name = "dilithium_bench"
+harness = false

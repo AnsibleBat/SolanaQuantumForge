@@ -1,0 +1,29 @@
+[package]
+name = "qf-dilithium-client"
+version = "0.1.0"
+edition = "2021"
+authors = ["Solana QuantumForge Team"]
+description = "Solana RPC client utilities for Dilithium quantum-safe signatures"
+license = "Apache-2.0"
+repository = "https://github.com/solana-quantumforge/qf-dilithium"
+keywords = ["solana", "quantum-safe", "dilithium", "rpc", "client"]
+categories = ["cryptography", "blockchain", "web-programming"]
+readme = "README.md"
+
+[dependencies]
+qf-dilithium = { path = "../qf-dilithium" }
+
+solana-client = { workspace = true }
+solana-sdk = { workspace = true }
+solana-program = { workspace = true }
+
+borsh = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+solana-program-test = { workspace = true }
+tokio-test = "0.4.3"
