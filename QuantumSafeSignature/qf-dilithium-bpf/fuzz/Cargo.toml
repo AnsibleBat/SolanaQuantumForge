@@ -1,0 +1,32 @@
+[package]
+name = "qf-dilithium-bpf-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.qf-dilithium-bpf]
+path = ".."
+
+[[bin]]
+name = "fuzz_verify_bpf"
+path = "fuzz_targets/fuzz_verify_bpf.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_batch_verify"
+path = "fuzz_targets/fuzz_batch_verify.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_instruction"
+path = "fuzz_targets/fuzz_instruction.rs"
+test = false
+doc = false

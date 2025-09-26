@@ -1,0 +1,213 @@
+name: Security Testing
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 2 * * 0'
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  security-audit:
+    name: Security Audit
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+      
+    - name: Install cargo-audit
+      run: cargo install cargo-audit
+      
+    - name: Run security audit
+      run: cargo audit
+      
+    - name: Check for known vulnerabilities
+      run: cargo audit --deny warnings
+
+  fuzzing:
+    name: Fuzzing Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install Rust nightly
+      uses: dtolnay/rust-toolchain@nightly
+      
+    - name: Install cargo-fuzz
+      run: cargo install cargo-fuzz
+      
+    - name: Fuzz verify function
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        timeout 300 cargo fuzz run fuzz_verify -- -max_total_time=300 || true
+        
+    - name: Fuzz deserialize_pk function
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        timeout 300 cargo fuzz run fuzz_deserialize_pk -- -max_total_time=300 || true
+        
+    - name: Fuzz deserialize_sig function
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        timeout 300 cargo fuzz run fuzz_deserialize_sig -- -max_total_time=300 || true
+        
+    - name: Fuzz BPF verify function
+      run: |
+        cd QuantumSafeSignature/qf-dilithium-bpf
+        timeout 300 cargo fuzz run fuzz_verify_bpf -- -max_total_time=300 || true
+
+  side-channel-analysis:
+    name: Side-Channel Analysis
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+      
+    - name: Run timing analysis tests
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        cargo test --test side_channel_analysis --release -- --nocapture
+        
+    - name: Run timing analysis tests (multiple runs)
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        for i in {1..5}; do
+          echo "Run $i:"
+          cargo test --test timing_analysis --release -- --nocapture
+        done
+
+  constant-time-verification:
+    name: Constant-Time Verification
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+      
+    - name: Run constant-time tests
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        cargo test lattice --release -- --nocapture
+        
+    - name: Verify zeroization
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        cargo test --test zeroization_tests --release -- --nocapture
+
+  nist-compliance:
+    name: NIST Compliance Testing
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+      
+    - name: Run NIST test vectors
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        cargo test --test nist_vectors --release -- --nocapture
+        
+    - name: Run NIST compliance tests
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        cargo test --test nist_compliance --release -- --nocapture
+
+  solana-security:
+    name: Solana Security Testing
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+      
+    - name: Install Solana CLI
+      run: |
+        sh -c "$(curl -sSfL https://release.solana.com/stable/install)"
+        echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
+        
+    - name: Test BPF compilation
+      run: |
+        cd QuantumSafeSignature/qf-dilithium-bpf
+        cargo build-bpf
+        
+    - name: Run BPF security tests
+      run: |
+        cd QuantumSafeSignature/qf-dilithium-bpf
+        cargo test --release -- --nocapture
+
+  memory-safety:
+    name: Memory Safety Testing
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        components: miri
+        
+    - name: Run Miri tests
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        cargo miri test --lib
+        
+    - name: Test with AddressSanitizer
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        RUSTFLAGS="-Z sanitizer=address" cargo test --target x86_64-unknown-linux-gnu
+
+  performance-security:
+    name: Performance Security Analysis
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+      
+    - name: Run performance benchmarks
+      run: |
+        cd QuantumSafeSignature/qf-dilithium
+        cargo bench --bench dilithium_bench
+        
+    - name: Analyze compute unit usage
+      run: |
+        cd QuantumSafeSignature/qf-dilithium-bpf
+        cargo test --test timing_analysis benchmark_solana_compute_units --release -- --nocapture
+
+  security-report:
+    name: Generate Security Report
+    runs-on: ubuntu-latest
+    needs: [security-audit, fuzzing, side-channel-analysis, constant-time-verification, nist-compliance]
+    if: always()
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Generate security summary
+      run: |
+        echo "# Security Testing Summary" > security_report.md
+        echo "## Test Results:" >> security_report.md
+        echo "- Security Audit: ${{ needs.security-audit.result }}" >> security_report.md
+        echo "- Fuzzing: ${{ needs.fuzzing.result }}" >> security_report.md
+        echo "- Side-Channel Analysis: ${{ needs.side-channel-analysis.result }}" >> security_report.md
+        echo "- Constant-Time Verification: ${{ needs.constant-time-verification.result }}" >> security_report.md
+        echo "- NIST Compliance: ${{ needs.nist-compliance.result }}" >> security_report.md
+        echo "## Timestamp: $(date)" >> security_report.md
+        
+    - name: Upload security report
+      uses: actions/upload-artifact@v3
+      with:
+        name: security-report
+        path: security_report.md

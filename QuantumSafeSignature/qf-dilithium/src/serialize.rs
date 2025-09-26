@@ -15,7 +15,6 @@ pub struct DilithiumPublicKey {
 #[derive(Debug, Clone, BorshSerialize, BorshDeserialize, Serialize, Deserialize, Zeroize, ZeroizeOnDrop)]
 pub struct DilithiumSecretKey {
     pub parameter_set: ParameterSet,
-    #[zeroize(skip)]
     pub key_bytes: Vec<u8>,
 }
 

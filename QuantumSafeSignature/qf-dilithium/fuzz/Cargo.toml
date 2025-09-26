@@ -1,0 +1,44 @@
+[package]
+name = "qf-dilithium-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.qf-dilithium]
+path = ".."
+
+[[bin]]
+name = "fuzz_verify"
+path = "fuzz_targets/fuzz_verify.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_deserialize_pk"
+path = "fuzz_targets/fuzz_deserialize_pk.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_deserialize_sig"
+path = "fuzz_targets/fuzz_deserialize_sig.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_keygen"
+path = "fuzz_targets/fuzz_keygen.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_sign"
+path = "fuzz_targets/fuzz_sign.rs"
+test = false
+doc = false

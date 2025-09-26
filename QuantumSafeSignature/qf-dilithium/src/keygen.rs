@@ -67,7 +67,7 @@ impl KeygenContext {
 }
 
 pub fn generate_keypair_random(parameter_set: ParameterSet) -> DilithiumResult<DilithiumKeypair> {
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rngs::OsRng;
     generate_keypair_with_rng(parameter_set, &mut rng)
 }
 
@@ -79,8 +79,7 @@ pub fn generate_keypair_with_rng<R: CryptoRng + RngCore>(
         ParameterSet::Dilithium2 => {
             #[cfg(feature = "dilithium2")]
             {
-                let (pk, sk) = dilithium2::keypair();
-                create_keypair_from_raw(parameter_set, pk.as_bytes(), sk.as_bytes())
+                generate_dilithium2_keypair_with_rng(rng)
             }
             #[cfg(not(feature = "dilithium2"))]
             {
@@ -92,8 +91,7 @@ pub fn generate_keypair_with_rng<R: CryptoRng + RngCore>(
         ParameterSet::Dilithium3 => {
             #[cfg(feature = "dilithium3")]
             {
-                let (pk, sk) = dilithium3::keypair();
-                create_keypair_from_raw(parameter_set, pk.as_bytes(), sk.as_bytes())
+                generate_dilithium3_keypair_with_rng(rng)
             }
             #[cfg(not(feature = "dilithium3"))]
             {
@@ -105,8 +103,7 @@ pub fn generate_keypair_with_rng<R: CryptoRng + RngCore>(
         ParameterSet::Dilithium5 => {
             #[cfg(feature = "dilithium5")]
             {
-                let (pk, sk) = dilithium5::keypair();
-                create_keypair_from_raw(parameter_set, pk.as_bytes(), sk.as_bytes())
+                generate_dilithium5_keypair_with_rng(rng)
             }
             #[cfg(not(feature = "dilithium5"))]
             {
@@ -116,6 +113,54 @@ pub fn generate_keypair_with_rng<R: CryptoRng + RngCore>(
             }
         }
     }
+}
+
+#[cfg(feature = "dilithium2")]
+fn generate_dilithium2_keypair_with_rng<R: CryptoRng + RngCore>(
+    rng: &mut R,
+) -> DilithiumResult<DilithiumKeypair> {
+    let mut seed = [0u8; 32];
+    rng.fill_bytes(&mut seed);
+    
+    let (pk, sk) = pqcrypto_dilithium::dilithium2::keypair_seeded(&seed);
+    
+    let result = create_keypair_from_raw(ParameterSet::Dilithium2, pk.as_bytes(), sk.as_bytes());
+    
+    seed.zeroize();
+    
+    result
+}
+
+#[cfg(feature = "dilithium3")]
+fn generate_dilithium3_keypair_with_rng<R: CryptoRng + RngCore>(
+    rng: &mut R,
+) -> DilithiumResult<DilithiumKeypair> {
+    let mut seed = [0u8; 32];
+    rng.fill_bytes(&mut seed);
+    
+    let (pk, sk) = pqcrypto_dilithium::dilithium3::keypair_seeded(&seed);
+    
+    let result = create_keypair_from_raw(ParameterSet::Dilithium3, pk.as_bytes(), sk.as_bytes());
+    
+    seed.zeroize();
+    
+    result
+}
+
+#[cfg(feature = "dilithium5")]
+fn generate_dilithium5_keypair_with_rng<R: CryptoRng + RngCore>(
+    rng: &mut R,
+) -> DilithiumResult<DilithiumKeypair> {
+    let mut seed = [0u8; 32];
+    rng.fill_bytes(&mut seed);
+    
+    let (pk, sk) = pqcrypto_dilithium::dilithium5::keypair_seeded(&seed);
+    
+    let result = create_keypair_from_raw(ParameterSet::Dilithium5, pk.as_bytes(), sk.as_bytes());
+    
+    seed.zeroize();
+    
+    result
 }
 
 pub fn generate_keypair_from_seed(
@@ -247,7 +292,7 @@ pub mod utils {
     
     pub fn generate_random_seed() -> Vec<u8> {
         let mut seed = vec![0u8; common::SEED_SIZE];
-        rand::thread_rng().fill_bytes(&mut seed);
+        rand::rngs::OsRng.fill_bytes(&mut seed);
         seed
     }
     

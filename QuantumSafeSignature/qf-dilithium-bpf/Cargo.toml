@@ -38,6 +38,7 @@ thiserror = { workspace = true, default-features = false }
 
 # Utilities (no_std compatible)
 hex = { workspace = true, default-features = false, features = ["alloc"] }
+subtle = { workspace = true, default-features = false }
 
 # Cryptographic dependencies (no_std compatible)
 pqcrypto-dilithium = { workspace = true, default-features = false }

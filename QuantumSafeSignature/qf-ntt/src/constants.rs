@@ -1,9 +1,15 @@
+/// Polynomial degree (number of coefficients)
 pub const N: usize = 256;
+/// Prime modulus for Dilithium
 pub const Q: i32 = 8380417;
+/// Inverse of Q modulo 2^32 for Montgomery arithmetic
 pub const QINV: i32 = 58728449;
+/// Montgomery constant R mod Q where R = 2^32
 pub const MONT: i32 = 2285;
+/// Inverse of N modulo Q for NTT normalization
 pub const NINV: i32 = 169;
 
+/// Twiddle factors for forward NTT (precomputed for Dilithium)
 pub const ZETAS: [i32; 256] = [
     0, 25847, -2608894, -518909, 237124, -777960, -876248, 466468,
     1826347, 2353451, -359251, -2091905, 3119733, -2884855, 3111497, 2680103,
@@ -39,6 +45,7 @@ pub const ZETAS: [i32; 256] = [
     -554416, 3919660, -48306, -1362209, 3937738, 1400424, -846154, 1976782
 ];
 
+/// Twiddle factors for inverse NTT (precomputed for Dilithium)
 pub const ZETAS_INV: [i32; 256] = [
     1976782, -846154, 1400424, 3937738, -1362209, -48306, 3919660, -554416,
     -3545687, 1612842, -976891, 183443, -2286327, -420899, -2235985, -2939036,

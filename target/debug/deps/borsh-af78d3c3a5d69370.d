@@ -1,0 +1,11 @@
+/home/ansiblebat/Documents/SolanaQuantumForge/target/debug/deps/borsh-af78d3c3a5d69370.d: /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/lib.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/de/mod.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/de/hint.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/ser/mod.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/ser/helpers.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/error.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/../docs/rustdoc_include/borsh_crate_top_level.md
+
+/home/ansiblebat/Documents/SolanaQuantumForge/target/debug/deps/libborsh-af78d3c3a5d69370.rmeta: /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/lib.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/de/mod.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/de/hint.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/ser/mod.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/ser/helpers.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/error.rs /home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/../docs/rustdoc_include/borsh_crate_top_level.md
+
+/home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/lib.rs:
+/home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/de/mod.rs:
+/home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/de/hint.rs:
+/home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/ser/mod.rs:
+/home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/ser/helpers.rs:
+/home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/error.rs:
+/home/ansiblebat/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.5.7/src/../docs/rustdoc_include/borsh_crate_top_level.md:
