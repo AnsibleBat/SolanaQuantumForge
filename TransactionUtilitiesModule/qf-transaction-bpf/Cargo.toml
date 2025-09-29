@@ -1,0 +1,28 @@
+[package]
+name = "qf-transaction-bpf"
+version = "0.1.0"
+edition = "2021"
+authors = ["AnsibleBat <ansiblebat@proton.me>"]
+description = "On-chain BPF utilities for quantum-safe transactions"
+license = "Apache-2.0"
+repository = "https://github.com/AnsibleBat/SolanaQuantumForge"
+keywords = ["solana", "quantum", "cryptography", "blockchain", "bpf"]
+categories = ["cryptography", "blockchain", "no-std"]
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+borsh = { workspace = true }
+solana-program = { workspace = true }
+anchor-lang = { workspace = true }
+qf-hybrid-bpf = { workspace = true }
+qf-account-bpf = { workspace = true }
+
+[dev-dependencies]
+solana-program-test = { workspace = true }
+tokio = { workspace = true }
+
+[features]
+default = []
+no-entrypoint = []

@@ -1,0 +1,49 @@
+[package]
+name = "qf-transaction"
+version = "0.1.0"
+edition = "2021"
+authors = ["AnsibleBat <ansiblebat@proton.me>"]
+description = "Quantum-safe transaction utilities for Solana blockchain"
+license = "Apache-2.0"
+repository = "https://github.com/AnsibleBat/SolanaQuantumForge"
+keywords = ["solana", "quantum", "cryptography", "blockchain", "post-quantum"]
+categories = ["cryptography", "blockchain"]
+
+[dependencies]
+# Workspace dependencies
+borsh = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+log = { workspace = true }
+subtle = { workspace = true }
+zeroize = { workspace = true }
+sha2 = { workspace = true }
+sha3 = { workspace = true }
+hkdf = { workspace = true }
+hex = { workspace = true }
+base64 = { workspace = true }
+rand = { workspace = true }
+rand_core = { workspace = true }
+solana-sdk = { workspace = true }
+solana-client = { workspace = true }
+solana-transaction-status = { workspace = true }
+qf-hybrid = { workspace = true }
+qf-account = { workspace = true }
+
+# Additional dependencies
+bs58 = "0.5"
+bincode = "1.3"
+flate2 = "1.0"
+futures = "0.3"
+lru = "0.12"
+
+[dev-dependencies]
+tokio = { workspace = true }
+env_logger = { workspace = true }
+solana-program-test = { workspace = true }
+
+[features]
+default = ["std"]
+std = []

@@ -1,0 +1,36 @@
+[package]
+name = "qf-transaction-client"
+version = "0.1.0"
+edition = "2021"
+authors = ["AnsibleBat <ansiblebat@proton.me>"]
+description = "RPC client utilities for quantum-safe transactions"
+license = "Apache-2.0"
+repository = "https://github.com/AnsibleBat/SolanaQuantumForge"
+keywords = ["solana", "quantum", "cryptography", "blockchain", "rpc"]
+categories = ["cryptography", "blockchain"]
+
+[dependencies]
+borsh = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+log = { workspace = true }
+tokio = { workspace = true }
+solana-client = { workspace = true }
+solana-sdk = { workspace = true }
+solana-transaction-status = { workspace = true }
+qf-transaction = { path = "../qf-transaction" }
+qf-hybrid = { workspace = true }
+
+futures = "0.3"
+reqwest = { version = "0.11", features = ["json"] }
+url = "2.4"
+
+[dev-dependencies]
+env_logger = { workspace = true }
+solana-program-test = { workspace = true }
+
+[features]
+default = []
+test-bpf = []

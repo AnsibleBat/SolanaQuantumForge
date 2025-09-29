@@ -1,0 +1,39 @@
+[package]
+name = "qf-transaction-cli"
+version = "0.1.0"
+edition = "2021"
+authors = ["AnsibleBat <ansiblebat@proton.me>"]
+description = "CLI tools for quantum-safe transaction management"
+license = "Apache-2.0"
+repository = "https://github.com/AnsibleBat/SolanaQuantumForge"
+keywords = ["solana", "quantum", "cryptography", "blockchain", "cli"]
+categories = ["cryptography", "blockchain", "command-line-utilities"]
+
+[[bin]]
+name = "qf-tx"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+colored = { workspace = true }
+dirs = { workspace = true }
+log = { workspace = true }
+env_logger = { workspace = true }
+
+qf-transaction = { path = "../qf-transaction" }
+qf-transaction-client = { path = "../qf-transaction-client" }
+qf-hybrid = { workspace = true }
+solana-sdk = { workspace = true }
+solana-client = { workspace = true }
+
+hex = "0.4"
+rpassword = "7.0"
+indicatif = "0.17"
+bip39 = "2.0"
+
+[features]
+default = []
