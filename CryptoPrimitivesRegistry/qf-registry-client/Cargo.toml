@@ -1,0 +1,78 @@
+[package]
+name = "qf-registry-client"
+version = "0.1.0"
+edition = "2021"
+authors = ["Solana QuantumForge Team"]
+description = "RPC client utilities for quantum-safe registry operations"
+license = "Apache-2.0"
+repository = "https://github.com/solana-quantumforge/qf-registry"
+keywords = ["solana", "quantum-safe", "rpc", "client", "registry"]
+categories = ["cryptography", "blockchain", "api-bindings"]
+
+[dependencies]
+# Solana dependencies
+solana-client = { workspace = true }
+solana-sdk = { workspace = true }
+solana-program = { workspace = true }
+
+# Registry dependencies
+qf-registry = { path = "../qf-registry" }
+qf-registry-bpf = { path = "../qf-registry-bpf" }
+
+# Serialization
+borsh = { workspace = true }
+serde = { workspace = true }
+serde_json = "1.0"
+
+# Error handling
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# Async runtime
+tokio = { workspace = true }
+
+# HTTP client with connection pooling
+reqwest = { version = "0.11", features = ["json", "rustls-tls"] }
+
+# Caching and performance
+lru = "0.12"
+dashmap = "5.5"
+
+# Metrics and monitoring
+metrics = "0.22"
+metrics-exporter-prometheus = { version = "0.13", optional = true }
+
+# Rate limiting
+governor = "0.6"
+nonzero_ext = "0.3"
+
+# Retry logic
+exponential-backoff = "2.0"
+
+# Logging
+log = { workspace = true }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", optional = true }
+
+# Time utilities
+chrono = { workspace = true }
+
+# Configuration
+config = "0.14"
+
+[dev-dependencies]
+tokio-test = "0.4"
+mockito = "1.4"
+env_logger = { workspace = true }
+
+[features]
+default = ["connection-pooling", "caching", "metrics"]
+connection-pooling = []
+caching = []
+metrics = ["metrics-exporter-prometheus"]
+tracing = ["tracing-subscriber"]
+test-utils = []
+
+[[example]]
+name = "registry_client"
+required-features = ["connection-pooling", "caching"]

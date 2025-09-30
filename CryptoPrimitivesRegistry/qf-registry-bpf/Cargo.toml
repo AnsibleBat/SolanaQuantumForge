@@ -1,0 +1,52 @@
+[package]
+name = "qf-registry-bpf"
+version = "0.1.0"
+edition = "2021"
+authors = ["Solana QuantumForge Team"]
+description = "On-chain registry for quantum-safe cryptographic primitives (Solana SBF)"
+license = "Apache-2.0"
+repository = "https://github.com/solana-quantumforge/qf-registry"
+keywords = ["solana", "quantum-safe", "cryptography", "post-quantum", "bpf"]
+categories = ["cryptography", "blockchain", "no-std"]
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+# Solana dependencies
+solana-program = { workspace = true }
+anchor-lang = { workspace = true, optional = true }
+
+# Serialization (no_std compatible)
+borsh = { workspace = true, default-features = false }
+
+# Cryptography (no_std compatible)
+subtle = { workspace = true, default-features = false }
+
+# Error handling (no_std compatible)
+thiserror = { workspace = true, default-features = false }
+
+# Memory management
+zeroize = { workspace = true, default-features = false, features = ["zeroize_derive"] }
+
+# Optional features for testing
+[dev-dependencies]
+solana-program-test = { workspace = true }
+solana-sdk = { workspace = true }
+tokio = { workspace = true }
+
+[features]
+default = []
+anchor = ["anchor-lang"]
+test-bpf = []
+
+# Optimize for size and performance in release builds
+[profile.release]
+overflow-checks = true
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.release-with-debug]
+inherits = "release"
+debug = true
